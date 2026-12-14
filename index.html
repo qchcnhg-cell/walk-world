@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Walk World - 个人作品集，探索技术、创意与无限可能。">
+    <title>Walk World | Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- 顶部导航 -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#home" class="logo">WALK<span>WORLD.</span></a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="打开导航菜单" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">专业技能</a></li>
+                <li><a href="#projects">项目作品</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 首页 -->
+        <section class="hero container" id="home">
+
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO MY WORLD</p>
+
+                <h1>
+                    Explore.<br>
+                    Create.<br>
+                    <span>Discover.</span>
+                </h1>
+
+                <p class="hero-description">
+                    欢迎来到 Walk World。
+                    这里记录技术探索、创意实践与个人成长。
+                    用代码连接想法，用行动创造可能。
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        探索我的项目 →
+                    </a>
+
+                    <a href="#about" class="btn btn-outline">
+                        了解更多
+                    </a>
+                </div>
+
+                <div class="hero-tags">
+                    <span>Electronic Engineering</span>
+                    <span>Software Development</span>
+                    <span>Creative Thinking</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="visual-card">
+                    <div class="visual-symbol">WW</div>
+                    <p class="visual-subtitle">MY PERSONAL SPACE</p>
+                    <h2>WALK WORLD</h2>
+                    <p>Technology · Creativity · Exploration</p>
+                </div>
+
+                <div class="floating-tag tag-one">01 / CREATE</div>
+                <div class="floating-tag tag-two">02 / EXPLORE</div>
+            </div>
+
+        </section>
+
+        <!-- 关于我 -->
+        <section class="section container" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">ABOUT ME</p>
+                <h2>关于这个世界</h2>
+                <p>每一次探索，都是新的开始。</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-main">
+                    <h3>你好，欢迎来到我的个人空间。</h3>
+
+                    <p>
+                        我是一名电子信息工程专业的学生，
+                        对嵌入式开发、程序设计和软件开发充满兴趣。
+                    </p>
+
+                    <p>
+                        我喜欢把想法变成真正可以运行的项目，
+                        从硬件电路到软件界面，不断学习和实践。
+                    </p>
+
+                    <p>
+                        Walk World 不仅是一个个人网站，
+                        也是记录学习、项目和成长的数字空间。
+                    </p>
+                </div>
+
+                <div class="about-stat">
+                    <div>
+                        <strong>01</strong>
+                        <span>Embedded Development</span>
+                    </div>
+                    <div>
+                        <strong>02</strong>
+                        <span>Software Development</span>
+                    </div>
+                    <div>
+                        <strong>03</strong>
+                        <span>Creative Exploration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能 -->
+        <section class="section section-dark" id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">MY SKILLS</p>
+                    <h2>专业技能</h2>
+                    <p>持续学习，让技术成为创造的工具。</p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <div class="skill-icon">01</div>
+                        <h3>编程语言</h3>
+                        <p>C / C++ / Python / Java</p>
+                        <span>Programming</span>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">02</div>
+                        <h3>嵌入式开发</h3>
+                        <p>STM32 / 51 MCU / ESP8266</p>
+                        <span>Embedded Systems</span>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">03</div>
+                        <h3>软件开发</h3>
+                        <p>Android / Jetpack Compose</p>
+                        <span>Application Development</span>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">04</div>
+                        <h3>开发工具</h3>
+                        <p>VS Code / Keil / Git / Proteus</p>
+                        <span>Development Tools</span>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目 -->
+        <section class="section container" id="projects">
+            <div class="section-heading">
+                <p class="eyebrow">SELECTED WORKS</p>
+                <h2>项目作品</h2>
+                <p>把知识转化为实际成果。</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-cover cover-blue">
+                        <span>PROJECT 01</span>
+                        <div class="cover-symbol">STM32</div>
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-type">EMBEDDED SYSTEM</p>
+                        <h3>智能停车位检测与指示系统</h3>
+                        <p>
+                            基于 STM32 的智能停车检测系统，
+                            实现超声波测距、车位状态判断、
+                            OLED 信息显示与无线通信。
+                        </p>
+                        <div class="project-tags">
+                            <span>STM32</span>
+                            <span>HC-SR04</span>
+                            <span>ESP8266</span>
+                        </div>
+                        <a href="#parking-detail" class="project-link">
+                            查看项目详情 →
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-cover cover-purple">
+                        <span>PROJECT 02</span>
+                        <div class="cover-symbol">APP</div>
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-type">ANDROID DEVELOPMENT</p>
+                        <h3>SmartParking 智能停车应用</h3>
+                        <p>
+                            使用 Android Studio 和 Jetpack Compose
+                            构建移动端应用，包含首页、
+                            设备监控和历史记录等功能。
+                        </p>
+                        <div class="project-tags">
+                            <span>Android</span>
+                            <span>Kotlin</span>
+                            <span>Compose</span>
+                        </div>
+                        <a href="#app-detail" class="project-link">
+                            查看项目详情 →
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="project-details">
+
+                <details id="parking-detail">
+                    <summary>智能停车系统 · 详细介绍</summary>
+                    <p>
+                        使用 STM32F103C8T6 作为主控制器，
+                        HC-SR04 负责检测车辆距离，SSD1306 OLED
+                        显示车位信息，并通过 ESP-01S 探索无线数据通信。
+                    </p>
+                </details>
+
+                <details id="app-detail">
+                    <summary>SmartParking · 详细介绍</summary>
+                    <p>
+                        使用 Kotlin 和 Jetpack Compose 开发，
+                        设计首页、设备监控和历史记录页面，
+                        逐步完善数据存储和设备通信功能。
+                    </p>
+                </details>
+
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section class="contact-section" id="contact">
+            <div class="container contact-content">
+                <p class="eyebrow">LET'S CONNECT</p>
+                <h2>每一次探索，<br>都是新的开始。</h2>
+                <p>
+                    感谢你来到 Walk World。
+                    期待未来更多有趣的想法与项目。
+                </p>
+                <a href="#home" class="btn btn-primary">
+                    返回首页 ↑
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#home" class="logo">WALK<span>WORLD.</span></a>
+            <p>© <span id="currentYear"></span> Walk World. All Rights Reserved.</p>
+            <a href="#home">Back to Top ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>
