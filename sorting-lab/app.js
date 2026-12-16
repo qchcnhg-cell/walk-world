@@ -294,9 +294,18 @@ import { algorithms } from "./algorithms.js";
         ctx.fillRect(0, 0, canvasWidth, canvasHeight);
     }
 
-    function drawBar(item, x, y, width, height, active) {
+    // 颜色始终由数据数值决定，而不是由屏幕位置或旧的 item.color 决定。
+    // 数值从小到大时，色相沿完整彩虹光谱连续变化。
+    function getValueColor(value, min, max) {
+        const range = Math.max(1, max - min);
+        const ratio = Math.max(0, Math.min(1, (value - min) / range));
+        const hue = (300 + ratio * 360) % 360;
+        return `hsl(${hue.toFixed(1)}, 100%, 55%)`;
+    }
+
+    function drawBar(item, x, y, width, height, active, min, max) {
         ctx.save();
-        ctx.fillStyle = item.color;
+        ctx.fillStyle = getValueColor(item.value, min, max);
         if (active) {
             ctx.shadowColor = "rgba(255,255,255,.9)";
             ctx.shadowBlur = 12;
@@ -324,7 +333,7 @@ import { algorithms } from "./algorithms.js";
         for (let i = 0; i < count; i++) {
             const normalized = (items[i].value - min) / range;
             const barHeight = Math.max(2, normalized * availableHeight * .94);
-            drawBar(items[i], padX + i * slot, canvasHeight - padY - barHeight, barWidth, barHeight, activeIndices.includes(i));
+            drawBar(items[i], padX + i * slot, canvasHeight - padY - barHeight, barWidth, barHeight, activeIndices.includes(i), min, max);
         }
     }
 
@@ -356,7 +365,7 @@ import { algorithms } from "./algorithms.js";
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = items[i].color;
+            ctx.strokeStyle = getValueColor(items[i].value, min, max);
             ctx.lineWidth = active ? lineWidth * 2.2 : lineWidth;
             ctx.lineCap = "butt";
             if (active) { ctx.shadowColor = "white"; ctx.shadowBlur = 10; }
@@ -388,7 +397,7 @@ import { algorithms } from "./algorithms.js";
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = items[i].color;
+            ctx.strokeStyle = getValueColor(items[i].value, min, max);
             ctx.lineWidth = Math.max(.7, Math.min(2.2, canvasWidth / count * (active ? 2.1 : 1.1)));
             ctx.lineCap = "round";
             if (active) { ctx.shadowColor = "white"; ctx.shadowBlur = 8; }
@@ -425,7 +434,7 @@ import { algorithms } from "./algorithms.js";
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = items[i].color;
+            ctx.strokeStyle = getValueColor(items[i].value, min, max);
             ctx.lineWidth = Math.max(.8, Math.min(2.5, 2.6 - ring * .12)) * (active ? 1.8 : 1);
             ctx.lineCap = "butt";
             if (active) { ctx.shadowColor = "white"; ctx.shadowBlur = 8; }
