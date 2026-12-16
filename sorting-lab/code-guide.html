@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>代码结构说明 | 排序实验室</title><link rel="stylesheet" href="./style.css"><style>.guide{max-width:980px;margin:36px auto;padding:0 22px 70px}.guide section{margin:22px 0;padding:22px;border:1px solid rgba(137,164,211,.18);border-radius:12px;background:rgba(14,25,44,.8)}.guide h2{font-size:20px}.guide p,.guide li{color:#a6b4cc;line-height:1.85}.guide code{color:#9de4ff}.guide pre{white-space:pre-wrap;overflow:auto;padding:16px;border-radius:9px;background:#050914;color:#d5e8ff}.guide .back{color:#9de4ff}</style></head><body><header class="topbar"><a class="brand" href="../">WALK<span>WORLD.</span></a><div class="topbar-center">SORTING LAB / CODE GUIDE</div><a class="back-link" href="./">返回实验室 ↗</a></header><main class="guide"><p class="eyebrow">DEVELOPER NOTES</p><h1>排序实验室代码结构说明</h1><p class="intro-text">本页说明每个文件负责什么、常见修改应该改在哪里。页面绘图、算法逻辑和用户自定义代码相互独立，修改时尽量只动对应文件。</p>
+<section><h2>一、文件分工</h2><ul><li><code>index.html</code>：实验室页面骨架。负责按钮、下拉框、滑块、画布和统计区域的 HTML 元素。增加一个按钮或设置项，通常先改这里。</li><li><code>style.css</code>：页面外观。负责背景、字体、卡片、布局、按钮和响应式样式。想改颜色主题、尺寸和间距，改这里。</li><li><code>app.js</code>：页面控制与绘图。负责随机数据、颜色映射、Canvas 绘制、开始/暂停、动画速度和统计。想改变颜色规则或图形形状，主要改这里。</li><li><code>algorithms.js</code>：内置排序算法。每种算法只负责如何比较、交换或写入数据，不负责画图。</li><li><code>custom-runner.js</code>：自定义代码运行器。把访客输入的生成器算法放进 Worker 执行，并把操作事件传回页面。</li></ul></section>
+<section><h2>二、颜色渐变在哪里修改？</h2><p>打开 <code>app.js</code>，搜索 <code>function createData()</code>。在这个函数中，<code>valueColor</code> 根据数值比例生成颜色：小数值使用明亮青色，大数值逐渐过渡到深蓝紫色。排序时移动整个数据对象，所以颜色跟随数值，不跟随数组位置。</p><pre>const ratio = (value - minValue) / Math.max(1, maxValue - minValue);
+const hue = 190 + ratio * 65;       // 色相：青蓝 -> 蓝紫
+const lightness = 76 - ratio * 38; // 亮度：小值亮，大值深
+return `hsl(${hue}deg, 92%, ${lightness}%)`;</pre><p>想让颜色从绿色过渡到红色，可以改 <code>hue</code> 的起点和变化范围；想让大小差异更明显，可以增大 <code>lightness</code> 的变化幅度。注意：颜色由数据值决定，排序后的数组从小到大时就会自然呈现连续渐变。</p></section>
+<section><h2>三、图形形状在哪里修改？</h2><p>仍在 <code>app.js</code>：<code>drawLinear()</code> 负责直线长条；<code>drawRadial()</code> 负责圆形放射；<code>drawSpiral()</code> 负责螺旋；<code>drawRings()</code> 负责多层圆环。<code>draw()</code> 根据页面中的布局选择调用哪一个绘图函数。若只想改圆形长条的半径或长度，优先改 <code>drawRadial()</code> 里的 <code>radius</code> 和 <code>maxLength</code>。</p></section>
+<section><h2>四、内置算法在哪里修改？</h2><p>打开 <code>algorithms.js</code>。每个算法都是独立函数，负责对数组进行排序并通过事件报告比较、交换和写入。若新增内置算法，需要在该文件中实现算法，并在 <code>app.js</code> 中注册名称与选择项；选择项 HTML 位于 <code>index.html</code> 的“内置排序算法”下拉框。</p></section>
+<section><h2>五、访客自定义算法</h2><p>自定义代码编辑框在 <code>index.html</code> 的 <code>customCodePanel</code> 区域；示例代码在 <code>app.js</code> 的 <code>codePresets</code> 对象中。访客代码需要提供 <code>function* customSort(a)</code>，并通过 <code>yield</code> 报告 <code>compare</code>、<code>swap</code> 或 <code>write</code> 事件。运行隔离逻辑在 <code>custom-runner.js</code>。不要让不可信代码直接接触页面或浏览器敏感数据。</p><pre>function* customSort(a) {
+  for (let i = 0; i &lt; a.length - 1; i++) {
+    for (let j = 0; j &lt; a.length - i - 1; j++) {
+      yield { type: "compare", indices: [j, j + 1] };
+      if (a[j].value &gt; a[j + 1].value) {
+        [a[j], a[j + 1]] = [a[j + 1], a[j]];
+        yield { type: "swap", indices: [j, j + 1] };
+      }
+    }
+  }
+}</pre></section>
+<section><h2>六、推荐修改原则</h2><ol><li>改首页卡片、标题和链接：改网站根目录 <code>index.html</code>。</li><li>改页面外观：改相应页面的 <code>style.css</code>。</li><li>改颜色和 Canvas 图形：改 <code>sorting-lab/app.js</code>。</li><li>改内置算法：改 <code>sorting-lab/algorithms.js</code>。</li><li>改自定义算法示例：改 <code>sorting-lab/app.js</code> 中的 <code>codePresets</code>。</li><li>改访客代码隔离运行：检查 <code>sorting-lab/custom-runner.js</code>。</li></ol></section></main></body></html>

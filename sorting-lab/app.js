@@ -197,11 +197,21 @@ import { algorithms } from "./algorithms.js";
             shuffle(raw);
         }
 
-        // 颜色绑定到数据对象本身，而不是当前数组位置；排序移动对象时颜色也跟着移动。
+        // 颜色由数值决定，而不是随机决定：小数值是明亮的青色，大数值逐渐过渡为深蓝紫色。
+        // 颜色保存在数据对象上；排序时交换整个对象，颜色便会跟随对应数值移动。
+        const minValue = Math.min(...raw);
+        const maxValue = Math.max(...raw);
+        const valueColor = (value) => {
+            const ratio = (value - minValue) / Math.max(1, maxValue - minValue);
+            const hue = 190 + ratio * 65;       // 青蓝 -> 蓝紫
+            const lightness = 76 - ratio * 38; // 小值明亮，大值深沉
+            return `hsl(${hue.toFixed(1)}, 92%, ${lightness.toFixed(1)}%)`;
+        };
+
         return raw.map((value, index) => ({
             id: index,
             value,
-            color: `hsl(${Math.round((index / Math.max(1, count)) * 330 + 175)}, 91%, 62%)`
+            color: valueColor(value)
         }));
     }
 

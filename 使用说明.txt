@@ -1,0 +1,59 @@
+Walk World 更新包（第三版）
+
+一、首页和博客
+- 根目录 index.html：Walk World 首页；“博客文章”卡片已链接到 ./blog/。
+- blog/index.html：博客文章列表。
+- blog/matlab-exam/index.html：MATLAB 文档阅读页，内嵌 PDF 预览，并提供 PDF / Word 下载。
+- blog/files/：存放 PDF 和 DOCX 文档。
+
+二、排序实验室
+- sorting-lab/index.html：页面结构、按钮、设置控件和画布。
+- sorting-lab/style.css：实验室页面样式。
+- sorting-lab/app.js：页面交互、数据生成、颜色映射、Canvas 绘图、统计和播放控制。
+- sorting-lab/algorithms.js：内置排序算法。
+- sorting-lab/custom-runner.js：自定义代码 Worker 运行器。
+- sorting-lab/code-guide.html：代码结构说明页面。
+
+三、本次颜色调整
+颜色现在不再随机。数据值越小，颜色越明亮；数值越大，颜色越深。色彩由青蓝逐渐过渡到蓝紫。颜色保存在每个数据对象上，排序时跟随对象移动，因此最终从小到大排列时会呈现连续渐变。
+修改位置：sorting-lab/app.js -> createData() -> valueColor()。
+
+四、如何修改代码
+- 改颜色渐变：app.js 的 valueColor()，调整 hue 和 lightness。
+- 改直线图：app.js 的 drawLinear()。
+- 改圆形图：app.js 的 drawRadial()。
+- 改螺旋图：app.js 的 drawSpiral()。
+- 改多层圆环：app.js 的 drawRings()。
+- 改内置算法：algorithms.js；新增算法时还要在 app.js 注册，并在 sorting-lab/index.html 添加选择项。
+- 改自定义算法预设：app.js 的 codePresets。
+- 改自定义代码执行机制：custom-runner.js。
+- 改首页博客入口：根目录 index.html 中 feature-grid 区域的博客卡片。
+
+五、部署目录结构
+walk-world/
+  index.html
+  style.css
+  script.js（保留现有文件）
+  CNAME（保留）
+  README.md（保留）
+  blog/
+    index.html
+    style.css
+    matlab-exam/index.html
+    files/（PDF 和 DOCX）
+  sorting-lab/
+    index.html
+    style.css
+    app.js
+    algorithms.js
+    custom-runner.js
+    code-guide.html
+
+六、发布后地址
+- 首页：https://walkworld.bond/
+- 博客列表：https://walkworld.bond/blog/
+- MATLAB 文档：https://walkworld.bond/blog/matlab-exam/
+- 排序实验室：https://walkworld.bond/sorting-lab/
+- 排序代码说明：https://walkworld.bond/sorting-lab/code-guide.html
+
+替换前备份旧文件。用本次包中的根目录 index.html、style.css 替换原同名文件；把 blog 和 sorting-lab 文件夹复制到仓库根目录。保留 CNAME、README.md、script.js 等现有文件。
