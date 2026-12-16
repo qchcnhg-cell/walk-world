@@ -197,15 +197,15 @@ import { algorithms } from "./algorithms.js";
             shuffle(raw);
         }
 
-        // 颜色按“数值”映射为完整彩虹色谱，而不是按随机位置分配。
-        // 数据从小到大排序后，颜色会自然形成：紫红 → 红橙 → 黄 → 绿 → 青 → 蓝 → 紫红。
-        // 颜色保存在每个数据对象上；算法交换整个对象时，颜色会跟随数值一起移动。
+        // 颜色由数值决定，而不是随机决定：小数值是明亮的青色，大数值逐渐过渡为深蓝紫色。
+        // 颜色保存在数据对象上；排序时交换整个对象，颜色便会跟随对应数值移动。
         const minValue = Math.min(...raw);
         const maxValue = Math.max(...raw);
         const valueColor = (value) => {
             const ratio = (value - minValue) / Math.max(1, maxValue - minValue);
-            const hue = (300 + ratio * 360) % 360;
-            return `hsl(${hue.toFixed(1)}, 100%, 55%)`;
+            const hue = 190 + ratio * 65;       // 青蓝 -> 蓝紫
+            const lightness = 76 - ratio * 38; // 小值明亮，大值深沉
+            return `hsl(${hue.toFixed(1)}, 92%, ${lightness.toFixed(1)}%)`;
         };
 
         return raw.map((value, index) => ({
@@ -310,8 +310,7 @@ import { algorithms } from "./algorithms.js";
         const cy = canvasHeight / 2;
         const radius = Math.min(canvasWidth, canvasHeight) * .17;
         const maxLength = Math.min(canvasWidth, canvasHeight) * .31;
-        // 线宽按最外侧圆周的间距计算，避免 720 个元素时线条过细、颜色被背景稀释。
-        const lineWidth = Math.max(1, Math.min(4.5, (Math.PI * 2 * (radius + maxLength) / count) * .96));
+        const lineWidth = Math.max(.8, Math.min(3.2, (Math.PI * 2 * radius / count) * .78));
 
         ctx.beginPath();
         ctx.arc(cx, cy, radius - 7, 0, Math.PI * 2);
@@ -332,8 +331,6 @@ import { algorithms } from "./algorithms.js";
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            // 关键：颜色读取当前数据对象的 color（由 value 决定），不能按圆周索引 i 上色。
-            // 排序完成后，数值从小到大排列，圆周上就会出现连续的彩虹渐变。
             ctx.strokeStyle = items[i].color;
             ctx.lineWidth = active ? lineWidth * 2.2 : lineWidth;
             ctx.lineCap = "butt";

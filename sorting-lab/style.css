@@ -68,3 +68,140 @@ input[type="range"] { width:100%; accent-color:#69cce8; cursor:pointer; }
 .lab-footer>a:last-child { color:#9bb4d4; }
 @media(max-width:900px) { .control-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.range-row { align-items:stretch; flex-direction:column; }.speed-field { width:100%; }.action-buttons { width:100%; }.canvas-wrap { height:390px; } }
 @media(max-width:600px) { .topbar { height:60px; padding:0 5%; }.topbar-center { display:none; }.page-shell { width:92%; }.intro { padding:37px 0 22px; }.control-panel,.visual-panel { padding:18px 14px; }.control-grid { grid-template-columns:1fr; gap:15px; }.action-buttons { display:grid; grid-template-columns:repeat(2,1fr); }.button { padding:0 8px; }.canvas-wrap { height:350px; }.visual-heading { align-items:flex-start; flex-direction:column; }.visual-legend { flex-wrap:wrap; }.stats-grid { grid-template-columns:repeat(2,1fr); }.stat-card { padding:14px; }.stat-card strong { font-size:22px; }.visual-footer { flex-direction:column; gap:5px; }.lab-footer { flex-wrap:wrap; padding:15px 0; }.lab-footer>span { display:none; } }
+
+/* =========================
+   自定义算法代码编辑区
+========================= */
+.custom-code-panel {
+    margin-top: 20px;
+    padding: 26px;
+    background: linear-gradient(145deg, rgba(15, 27, 49, .96), rgba(10, 18, 34, .96));
+    border: 1px solid rgba(111, 151, 211, .2);
+    border-radius: 16px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .18);
+}
+
+.custom-code-panel[hidden] {
+    display: none !important;
+}
+
+.code-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0 14px;
+}
+
+.preset-control {
+    display: grid;
+    gap: 7px;
+    color: #aebdd3;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.preset-control select {
+    min-width: min(310px, 78vw);
+    padding: 10px 12px;
+    color: #e7efff;
+    background: #101d33;
+    border: 1px solid #314664;
+    border-radius: 8px;
+    outline: none;
+}
+
+.editor-label {
+    display: block;
+    margin: 14px 0 8px;
+    color: #aebdd3;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#customCodeInput {
+    display: block;
+    width: 100%;
+    min-height: 360px;
+    resize: vertical;
+    padding: 18px;
+    color: #dce9ff;
+    background: #070d19;
+    border: 1px solid #2c4261;
+    border-radius: 10px;
+    outline: none;
+    font: 13px/1.7 Consolas, "Cascadia Code", "SFMono-Regular", monospace;
+    tab-size: 2;
+    white-space: pre;
+    overflow: auto;
+}
+
+#customCodeInput:focus {
+    border-color: #4b8be8;
+    box-shadow: 0 0 0 3px rgba(75, 139, 232, .12);
+}
+
+.code-guide {
+    margin-top: 14px;
+    padding: 15px 16px;
+    color: #a9bad2;
+    background: rgba(31, 52, 82, .48);
+    border: 1px solid rgba(115, 151, 201, .15);
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.code-guide strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #e3edff;
+    font-size: 13px;
+}
+
+.code-guide code {
+    padding: 2px 5px;
+    color: #8edbff;
+    background: rgba(5, 12, 24, .72);
+    border-radius: 4px;
+    font: 11px Consolas, monospace;
+}
+
+.code-event-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0;
+}
+
+.code-warning {
+    margin-top: 8px;
+    color: #f0cb87;
+}
+
+.algorithm-select-field select:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .custom-code-panel {
+        padding: 18px;
+    }
+
+    #customCodeInput {
+        min-height: 300px;
+        font-size: 12px;
+    }
+
+    .code-toolbar {
+        align-items: stretch;
+    }
+
+    .preset-control,
+    .preset-control select,
+    .code-toolbar .button {
+        width: 100%;
+    }
+}
