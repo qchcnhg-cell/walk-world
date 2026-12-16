@@ -208,6 +208,13 @@ import { algorithms } from "./algorithms.js";
             return `hsl(${hue.toFixed(1)}, 92%, ${lightness.toFixed(1)}%)`;
         };
 
+
+function getRainbowColor(index, total) {
+    const hue = (index / total) * 360;
+
+    return `hsl(${hue}, 100%, 55%)`;
+}
+
         return raw.map((value, index) => ({
             id: index,
             value,
@@ -331,7 +338,7 @@ import { algorithms } from "./algorithms.js";
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = items[i].color;
+            ctx.strokeStyle = `hsl(${(i / count) * 360}, 100%, 55%)`;
             ctx.lineWidth = active ? lineWidth * 2.2 : lineWidth;
             ctx.lineCap = "butt";
             if (active) { ctx.shadowColor = "white"; ctx.shadowBlur = 10; }
