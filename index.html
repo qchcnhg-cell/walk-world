@@ -1,290 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Walk World - 个人作品集，探索技术、创意与无限可能。">
-    <title>Walk World | Personal Portfolio</title>
+    <meta name="description" content="Walk World - 个人数字空间，探索技术、创意与无限可能。">
+    <meta name="theme-color" content="#070b16">
+    <title>Walk World | Explore · Create · Discover</title>
     <link rel="stylesheet" href="style.css">
+    <!-- 保留你原项目中的 script.js，用于原有导航交互等功能。 -->
     <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <!-- 顶部导航 -->
     <header class="header">
-        <nav class="navbar container">
+        <nav class="navbar container" aria-label="主导航">
             <a href="#home" class="logo">WALK<span>WORLD.</span></a>
-
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="打开导航菜单" aria-expanded="false">
-                ☰
-            </button>
-
+            <button class="menu-toggle" id="menuToggle" aria-label="打开导航菜单" aria-expanded="false">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">首页</a></li>
+                <li><a href="#explore">探索功能</a></li>
                 <li><a href="#about">关于我</a></li>
                 <li><a href="#skills">专业技能</a></li>
                 <li><a href="#projects">项目作品</a></li>
-                <li><a href="#contact">联系方式</a></li>
+                <li><a href="#contact">联系</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-
-        <!-- 首页 -->
-        <section class="hero container" id="home">
-
-            <div class="hero-content">
-                <p class="eyebrow">WELCOME TO MY WORLD</p>
-
-                <h1>
-                    Explore.<br>
-                    Create.<br>
-                    <span>Discover.</span>
-                </h1>
-
-                <p class="hero-description">
-                    欢迎来到 Walk World。
-                    这里记录技术探索、创意实践与个人成长。
-                    用代码连接想法，用行动创造可能。
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        探索我的项目 →
-                    </a>
-
-                    <a href="#about" class="btn btn-outline">
-                        了解更多
-                    </a>
+        <section class="hero" id="home">
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+            <div class="hero-inner container">
+                <div class="hero-content">
+                    <div class="online-line"><span class="online-dot"></span> ONLINE <span class="online-divider">/</span> WALKWORLD.BOND</div>
+                    <p class="eyebrow">WELCOME TO MY DIGITAL SPACE</p>
+                    <h1>Explore.<br>Create.<br><span>Discover.</span></h1>
+                    <p class="hero-description">
+                        欢迎来到 Walk World。这里记录技术探索、创意实践与个人成长。
+                        用代码连接想法，用行动创造可能。
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#explore" class="btn btn-primary">探索功能 <span>↗</span></a>
+                        <a href="#about" class="btn btn-ghost">了解 Walk World</a>
+                    </div>
+                    <div class="hero-tags">
+                        <span>TECHNOLOGY</span><span>CREATIVITY</span><span>EXPLORATION</span>
+                    </div>
                 </div>
 
-                <div class="hero-tags">
-                    <span>Electronic Engineering</span>
-                    <span>Software Development</span>
-                    <span>Creative Thinking</span>
+                <div class="hero-visual" aria-label="Walk World 品牌视觉">
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+                    <div class="visual-orbit orbit-three"></div>
+                    <div class="visual-core">
+                        <div class="core-mark">WW</div>
+                        <p>MY PERSONAL SPACE</p>
+                        <h2>WALK WORLD</h2>
+                        <span>Technology · Creativity · Exploration</span>
+                    </div>
+                    <div class="float-chip chip-top"><i></i> DIGITAL UNIVERSE</div>
+                    <div class="float-chip chip-bottom">01 / CREATE YOUR WORLD</div>
+                    <div class="orbit-point point-one"></div>
+                    <div class="orbit-point point-two"></div>
                 </div>
             </div>
-
-            <div class="hero-visual">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-
-                <div class="visual-card">
-                    <div class="visual-symbol">WW</div>
-                    <p class="visual-subtitle">MY PERSONAL SPACE</p>
-                    <h2>WALK WORLD</h2>
-                    <p>Technology · Creativity · Exploration</p>
-                </div>
-
-                <div class="floating-tag tag-one">01 / CREATE</div>
-                <div class="floating-tag tag-two">02 / EXPLORE</div>
-            </div>
-
+            <a class="scroll-cue" href="#explore"><span></span> SCROLL TO EXPLORE</a>
         </section>
 
-        <!-- 关于我 -->
-        <section class="section container" id="about">
-            <div class="section-heading">
-                <p class="eyebrow">ABOUT ME</p>
-                <h2>关于这个世界</h2>
-                <p>每一次探索，都是新的开始。</p>
+        <section class="section explore-section container" id="explore">
+            <div class="section-heading section-heading-row">
+                <div>
+                    <p class="eyebrow">EXPLORE THE SPACE</p>
+                    <h2>探索功能</h2>
+                    <p>从个人记录到交互实验，发现 Walk World 的不同空间。</p>
+                </div>
+                <span class="section-index">01 — 06</span>
             </div>
 
-            <div class="about-grid">
-                <div class="about-main">
-                    <h3>你好，欢迎来到我的个人空间。</h3>
+            <div class="feature-grid">
+                <a class="feature-card" href="#about">
+                    <div class="feature-top"><span class="feature-icon">⌂</span><span class="feature-number">01</span></div>
+                    <h3>个人主页</h3>
+                    <p>了解我的经历、兴趣与正在探索的方向。</p>
+                    <span class="feature-link">进入空间 <b>↗</b></span>
+                </a>
+                <article class="feature-card feature-coming" aria-label="博客文章，即将开放">
+                    <div class="feature-top"><span class="feature-icon">✎</span><span class="feature-status">COMING SOON</span></div>
+                    <h3>博客文章</h3>
+                    <p>记录学习笔记、技术经验与日常思考。</p>
+                    <span class="feature-link">内容建设中 <b>···</b></span>
+                </article>
+                <article class="feature-card feature-coming" aria-label="图片与视频，即将开放">
+                    <div class="feature-top"><span class="feature-icon">▧</span><span class="feature-status">COMING SOON</span></div>
+                    <h3>图片与视频</h3>
+                    <p>收藏影像、展示作品，保存值得分享的瞬间。</p>
+                    <span class="feature-link">内容建设中 <b>···</b></span>
+                </article>
+                <article class="feature-card feature-coming" aria-label="音乐空间，即将开放">
+                    <div class="feature-top"><span class="feature-icon">♫</span><span class="feature-status">COMING SOON</span></div>
+                    <h3>音乐空间</h3>
+                    <p>打造一个可以浏览与播放音乐的个人空间。</p>
+                    <span class="feature-link">内容建设中 <b>···</b></span>
+                </article>
+            </div>
 
-                    <p>
-                        我是一名电子信息工程专业的学生，
-                        对嵌入式开发、程序设计和软件开发充满兴趣。
-                    </p>
-
-                    <p>
-                        我喜欢把想法变成真正可以运行的项目，
-                        从硬件电路到软件界面，不断学习和实践。
-                    </p>
-
-                    <p>
-                        Walk World 不仅是一个个人网站，
-                        也是记录学习、项目和成长的数字空间。
-                    </p>
+            <a class="lab-feature" href="./sorting-lab/">
+                <div class="lab-copy">
+                    <div class="lab-kicker"><span class="lab-live-dot"></span> NEW PROJECT <span class="lab-kicker-line"></span> INTERACTIVE EXPERIENCE</div>
+                    <h3>算法排序实验室</h3>
+                    <p>生成随机数据，切换直线、圆形与螺旋布局，观察不同排序算法如何工作。</p>
+                    <span class="lab-cta">打开实验室 <b>↗</b></span>
                 </div>
+                <div class="lab-art" aria-hidden="true">
+                    <div class="lab-ring ring-a"></div><div class="lab-ring ring-b"></div>
+                    <div class="lab-bars">
+                        <i style="--h:32%;--c:190"></i><i style="--h:58%;--c:202"></i><i style="--h:76%;--c:216"></i><i style="--h:45%;--c:230"></i><i style="--h:88%;--c:245"></i><i style="--h:64%;--c:260"></i><i style="--h:39%;--c:275"></i><i style="--h:70%;--c:290"></i><i style="--h:50%;--c:305"></i><i style="--h:82%;--c:320"></i><i style="--h:43%;--c:335"></i><i style="--h:62%;--c:350"></i><i style="--h:92%;--c:8"></i><i style="--h:54%;--c:25"></i><i style="--h:72%;--c:42"></i><i style="--h:35%;--c:58"></i><i style="--h:84%;--c:75"></i><i style="--h:48%;--c:92"></i><i style="--h:67%;--c:110"></i><i style="--h:40%;--c:130"></i><i style="--h:77%;--c:150"></i><i style="--h:56%;--c:168"></i><i style="--h:30%;--c:180"></i><i style="--h:68%;--c:195"></i>
+                    </div>
+                    <div class="lab-art-center">SORT<br><span>LAB</span></div>
+                </div>
+            </a>
+        </section>
 
-                <div class="about-stat">
-                    <div>
-                        <strong>01</strong>
-                        <span>Embedded Development</span>
+        <section class="section about-section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">ABOUT WALK WORLD</p>
+                    <h2>关于这个世界</h2>
+                    <p>每一次探索，都是新的开始。</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-main">
+                        <h3>你好，欢迎来到我的个人空间。</h3>
+                        <p>我是一名电子信息工程专业的学生，对嵌入式开发、程序设计和软件开发充满兴趣。</p>
+                        <p>我喜欢把想法变成真正可以运行的项目，从硬件电路到软件界面，不断学习和实践。</p>
+                        <p>Walk World 不仅是一个个人网站，也是记录学习、项目和成长的数字空间。</p>
                     </div>
-                    <div>
-                        <strong>02</strong>
-                        <span>Software Development</span>
-                    </div>
-                    <div>
-                        <strong>03</strong>
-                        <span>Creative Exploration</span>
+                    <div class="about-stat">
+                        <div><strong>01</strong><span>Embedded Development</span></div>
+                        <div><strong>02</strong><span>Software Development</span></div>
+                        <div><strong>03</strong><span>Creative Exploration</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 技能 -->
-        <section class="section section-dark" id="skills">
+        <section class="section skills-section" id="skills">
             <div class="container">
                 <div class="section-heading">
                     <p class="eyebrow">MY SKILLS</p>
                     <h2>专业技能</h2>
                     <p>持续学习，让技术成为创造的工具。</p>
                 </div>
-
                 <div class="skills-grid">
-
-                    <article class="skill-card">
-                        <div class="skill-icon">01</div>
-                        <h3>编程语言</h3>
-                        <p>C / C++ / Python / Java</p>
-                        <span>Programming</span>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon">02</div>
-                        <h3>嵌入式开发</h3>
-                        <p>STM32 / 51 MCU / ESP8266</p>
-                        <span>Embedded Systems</span>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon">03</div>
-                        <h3>软件开发</h3>
-                        <p>Android / Jetpack Compose</p>
-                        <span>Application Development</span>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon">04</div>
-                        <h3>开发工具</h3>
-                        <p>VS Code / Keil / Git / Proteus</p>
-                        <span>Development Tools</span>
-                    </article>
-
+                    <article class="skill-card"><div class="skill-icon">01</div><h3>编程语言</h3><p>C / C++ / Python / Java</p><span>PROGRAMMING</span></article>
+                    <article class="skill-card"><div class="skill-icon">02</div><h3>嵌入式开发</h3><p>STM32 / 51 MCU / ESP8266</p><span>EMBEDDED SYSTEMS</span></article>
+                    <article class="skill-card"><div class="skill-icon">03</div><h3>软件开发</h3><p>Android / Jetpack Compose</p><span>APPLICATION DEVELOPMENT</span></article>
+                    <article class="skill-card"><div class="skill-icon">04</div><h3>开发工具</h3><p>VS Code / Keil / Git / Proteus</p><span>DEVELOPMENT TOOLS</span></article>
                 </div>
             </div>
         </section>
 
-        <!-- 项目 -->
-        <section class="section container" id="projects">
+        <section class="section projects-section container" id="projects">
             <div class="section-heading">
                 <p class="eyebrow">SELECTED WORKS</p>
                 <h2>项目作品</h2>
                 <p>把知识转化为实际成果。</p>
             </div>
-
             <div class="projects-grid">
-
                 <article class="project-card">
-                    <div class="project-cover cover-blue">
-                        <span>PROJECT 01</span>
-                        <div class="cover-symbol">STM32</div>
-                    </div>
-
+                    <div class="project-cover cover-blue"><span>PROJECT 01 / EMBEDDED</span><div class="cover-symbol">STM32</div><div class="cover-orbit"></div></div>
                     <div class="project-info">
-                        <p class="project-type">EMBEDDED SYSTEM</p>
-                        <h3>智能停车位检测与指示系统</h3>
-                        <p>
-                            基于 STM32 的智能停车检测系统，
-                            实现超声波测距、车位状态判断、
-                            OLED 信息显示与无线通信。
-                        </p>
-                        <div class="project-tags">
-                            <span>STM32</span>
-                            <span>HC-SR04</span>
-                            <span>ESP8266</span>
-                        </div>
-                        <a href="#parking-detail" class="project-link">
-                            查看项目详情 →
-                        </a>
+                        <p class="project-type">EMBEDDED SYSTEM</p><h3>智能停车位检测与指示系统</h3>
+                        <p>基于 STM32 的智能停车检测系统，实现超声波测距、车位状态判断、OLED 信息显示与无线通信。</p>
+                        <div class="project-tags"><span>STM32</span><span>HC-SR04</span><span>ESP8266</span></div>
+                        <a href="#parking-detail" class="project-link">查看项目详情 <b>↗</b></a>
                     </div>
                 </article>
-
                 <article class="project-card">
-                    <div class="project-cover cover-purple">
-                        <span>PROJECT 02</span>
-                        <div class="cover-symbol">APP</div>
-                    </div>
-
+                    <div class="project-cover cover-purple"><span>PROJECT 02 / ANDROID</span><div class="cover-symbol">APP</div><div class="cover-orbit"></div></div>
                     <div class="project-info">
-                        <p class="project-type">ANDROID DEVELOPMENT</p>
-                        <h3>SmartParking 智能停车应用</h3>
-                        <p>
-                            使用 Android Studio 和 Jetpack Compose
-                            构建移动端应用，包含首页、
-                            设备监控和历史记录等功能。
-                        </p>
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>Kotlin</span>
-                            <span>Compose</span>
-                        </div>
-                        <a href="#app-detail" class="project-link">
-                            查看项目详情 →
-                        </a>
+                        <p class="project-type">ANDROID DEVELOPMENT</p><h3>SmartParking 智能停车应用</h3>
+                        <p>使用 Android Studio 和 Jetpack Compose 构建移动端应用，包含首页、设备监控和历史记录等功能。</p>
+                        <div class="project-tags"><span>Android</span><span>Kotlin</span><span>Compose</span></div>
+                        <a href="#app-detail" class="project-link">查看项目详情 <b>↗</b></a>
                     </div>
                 </article>
-
             </div>
-
             <div class="project-details">
-
-                <details id="parking-detail">
-                    <summary>智能停车系统 · 详细介绍</summary>
-                    <p>
-                        使用 STM32F103C8T6 作为主控制器，
-                        HC-SR04 负责检测车辆距离，SSD1306 OLED
-                        显示车位信息，并通过 ESP-01S 探索无线数据通信。
-                    </p>
-                </details>
-
-                <details id="app-detail">
-                    <summary>SmartParking · 详细介绍</summary>
-                    <p>
-                        使用 Kotlin 和 Jetpack Compose 开发，
-                        设计首页、设备监控和历史记录页面，
-                        逐步完善数据存储和设备通信功能。
-                    </p>
-                </details>
-
+                <details id="parking-detail"><summary>智能停车系统 · 详细介绍</summary><p>使用 STM32F103C8T6 作为主控制器，HC-SR04 负责检测车辆距离，SSD1306 OLED 显示车位信息，并通过 ESP-01S 探索无线数据通信。</p></details>
+                <details id="app-detail"><summary>SmartParking · 详细介绍</summary><p>使用 Kotlin 和 Jetpack Compose 开发，设计首页、设备监控和历史记录页面，逐步完善数据存储和设备通信功能。</p></details>
             </div>
         </section>
 
-        <!-- 联系方式 -->
         <section class="contact-section" id="contact">
             <div class="container contact-content">
                 <p class="eyebrow">LET'S CONNECT</p>
                 <h2>每一次探索，<br>都是新的开始。</h2>
-                <p>
-                    感谢你来到 Walk World。
-                    期待未来更多有趣的想法与项目。
-                </p>
-                <a href="#home" class="btn btn-primary">
-                    返回首页 ↑
-                </a>
+                <p>感谢你来到 Walk World。期待未来更多有趣的想法与项目。</p>
+                <a href="#home" class="btn btn-primary">返回首页 ↑</a>
             </div>
         </section>
-
     </main>
 
-    <!-- 页脚 -->
     <footer class="footer">
         <div class="container footer-content">
             <a href="#home" class="logo">WALK<span>WORLD.</span></a>
             <p>© <span id="currentYear"></span> Walk World. All Rights Reserved.</p>
-            <a href="#home">Back to Top ↑</a>
+            <a href="#home">BACK TO TOP ↑</a>
         </div>
     </footer>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9baff6706b4afa871fc9bc9d82c113"}'></script><!-- End Cloudflare Web Analytics -->
+    <!-- Cloudflare Web Analytics：保留原网站统计代码 -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9c9baff6706b4afa871fc9bc9d82c113"}'></script>
 </body>
 </html>

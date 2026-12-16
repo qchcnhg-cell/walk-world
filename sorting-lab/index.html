@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b16">
+    <meta name="description" content="Walk World 算法排序实验室：生成随机数据，观察并编写不同排序算法。">
+    <title>算法排序实验室 | Walk World</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="../">WALK<span>WORLD.</span></a>
+        <div class="topbar-center"><span class="status-dot"></span> INTERACTIVE ALGORITHM LAB</div>
+        <a class="back-link" href="../">返回 Walk World <b>↗</b></a>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <p class="eyebrow">SORTING ALGORITHM VISUALIZATION</p>
+            <h1>算法排序<span>实验室</span></h1>
+            <p class="intro-text">生成一组数据，选择排列方式与排序算法，也可以编写自己的代码，观察数字如何一步步归位。</p>
+        </section>
+
+        <section class="control-panel" aria-label="实验参数设置">
+            <div class="panel-heading"><div><span class="panel-index">01</span><h2>实验设置</h2></div><span class="panel-note">CONFIGURATION</span></div>
+            <div class="control-grid">
+                <label class="control-field">
+                    <span>数据数量 <b id="countValue">400</b></span>
+                    <input id="countInput" type="range" min="50" max="2000" step="50" value="400">
+                    <small>范围：50 — 2000 个数据</small>
+                </label>
+                <label class="control-field">
+                    <span>数据分布</span>
+                    <select id="distributionInput">
+                        <option value="random">完全随机</option>
+                        <option value="nearly">基本有序</option>
+                        <option value="reversed">倒序排列</option>
+                        <option value="few">少量不同数值</option>
+                    </select>
+                    <small>改变初始数据的排列状态</small>
+                </label>
+                <label class="control-field">
+                    <span>显示布局</span>
+                    <select id="layoutInput">
+                        <option value="linear">直线高度</option>
+                        <option value="circular" selected>圆形放射</option>
+                        <option value="spiral">螺旋排列</option>
+                        <option value="rings">多层圆形螺旋</option>
+                    </select>
+                    <small>只改变画法，不改变数据</small>
+                </label>
+                <label class="control-field">
+                    <span>算法来源</span>
+                    <select id="algorithmMode">
+                        <option value="builtin" selected>内置算法</option>
+                        <option value="custom">自定义代码</option>
+                    </select>
+                    <small>使用内置算法或运行你自己的代码</small>
+                </label>
+                <label class="control-field algorithm-select-field">
+                    <span>内置排序算法</span>
+                    <select id="algorithmInput">
+                        <option value="bubble">冒泡排序 Bubble Sort</option>
+                        <option value="selection">选择排序 Selection Sort</option>
+                        <option value="insertion">插入排序 Insertion Sort</option>
+                        <option value="cocktail">鸡尾酒排序 Cocktail Sort</option>
+                        <option value="quick" selected>快速排序 Quick Sort</option>
+                        <option value="merge">归并排序 Merge Sort</option>
+                        <option value="heap">堆排序 Heap Sort</option>
+                    </select>
+                    <small>可先用内置算法熟悉动画</small>
+                </label>
+            </div>
+
+            <div class="range-row">
+                <label class="control-field speed-field">
+                    <span>动画速度 <b id="speedValue">50</b></span>
+                    <input id="speedInput" type="range" min="1" max="100" value="50">
+                    <small>速度越高，每帧处理的数据操作越多</small>
+                </label>
+                <div class="action-buttons">
+                    <button class="button button-secondary" id="generateButton">⟳ 重新生成</button>
+                    <button class="button button-primary" id="startButton">▶ 开始排序</button>
+                    <button class="button button-secondary" id="pauseButton" disabled>Ⅱ 暂停</button>
+                    <button class="button button-quiet" id="resetButton">↺ 重置</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="custom-code-panel" id="customCodePanel" hidden aria-label="自定义排序代码编辑器">
+            <div class="panel-heading">
+                <div><span class="panel-index">02</span><h2>自定义排序代码</h2></div>
+                <span class="panel-note">YOUR ALGORITHM</span>
+            </div>
+            <div class="code-toolbar">
+                <label class="preset-control" for="customPreset">代码示例
+                    <select id="customPreset">
+                        <option value="quick">三路快速排序（推荐示例）</option>
+                        <option value="heap">堆排序（O(n log n)）</option>
+                        <option value="insertion">插入排序（教学示例）</option>
+                    </select>
+                </label>
+                <button class="button button-secondary" id="loadPresetButton" type="button">载入示例代码</button>
+            </div>
+            <label class="editor-label" for="customCodeInput">JavaScript 代码编辑区</label>
+            <textarea id="customCodeInput" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            <div class="code-guide">
+                <strong>代码接口规则</strong>
+                <p>请编写 <code>function* customSort(a) { ... }</code> 生成器。<code>a</code> 是数据对象数组，使用 <code>a[i].value</code> 读取数值；交换时移动整个对象，颜色就会跟随原数据保留。每次关键操作用 <code>yield</code> 报告。</p>
+                <div class="code-event-list">
+                    <code>yield { type: "compare", indices: [i, j] };</code>
+                    <code>yield { type: "swap", indices: [i, j] };</code>
+                    <code>yield { type: "write", indices: [i] };</code>
+                </div>
+                <p class="code-warning" id="codeHint">自定义代码运行在独立 Worker 线程中。只运行你理解并信任的代码；请避免死循环。</p>
+            </div>
+        </section>
+
+        <section class="visual-panel" aria-label="排序动画画布">
+            <div class="visual-heading">
+                <div><span class="panel-index">03</span><h2>实时可视化</h2></div>
+                <div class="visual-legend"><span><i class="legend-normal"></i>数据（保留原色）</span><span><i class="legend-active"></i>当前操作</span></div>
+            </div>
+            <div class="canvas-wrap"><canvas id="sortCanvas" aria-label="排序数据动画"></canvas><div class="canvas-empty hidden" id="canvasMessage">等待生成数据</div></div>
+            <div class="visual-footer"><span id="runStatus">READY / 等待开始</span><span id="layoutLabel">圆形放射 · 400 ITEMS</span></div>
+        </section>
+
+        <section class="stats-grid" aria-label="排序统计">
+            <article class="stat-card"><span>COMPARISONS</span><strong id="comparisonStat">0</strong><small>比较次数</small></article>
+            <article class="stat-card"><span>SWAPS</span><strong id="swapStat">0</strong><small>交换次数</small></article>
+            <article class="stat-card"><span>WRITES</span><strong id="writeStat">0</strong><small>写入次数</small></article>
+            <article class="stat-card"><span>ELAPSED TIME</span><strong id="timeStat">0.00<span>s</span></strong><small>动画运行时间</small></article>
+        </section>
+
+        <section class="algorithm-note">
+            <div class="note-symbol">i</div>
+            <div><h2>关于实验结果</h2><p>内置算法和自定义代码都使用同一组数据结构。颜色属于每个数据对象，排序时会随对象一起移动，完成后不会统一变色。自定义代码在浏览器的 Worker 线程运行，不需要服务器或数据库；Worker 不直接操作页面 DOM，但代码仍应来自可信来源。这里的时间包含动画和消息传递，不等同于纯算法基准测试。</p></div>
+        </section>
+
+        <footer class="lab-footer"><a class="brand" href="../">WALK<span>WORLD.</span></a><span>WALK WORLD · SORTING LAB</span><a href="../">返回主站 ↑</a></footer>
+    </main>
+</body>
+</html>
