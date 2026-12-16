@@ -1,0 +1,56 @@
+Walk World 首页与算法排序实验室更新包（第二版）
+
+一、文件内容
+- index.html：Walk World 首页；实验室入口使用相对路径 ./sorting-lab/。
+- style.css：Walk World 首页样式。
+- sorting-lab/index.html：算法实验室页面。
+- sorting-lab/style.css：实验室样式。
+- sorting-lab/app.js：页面、画布、播放控制和统计。
+- sorting-lab/algorithms.js：7 种内置排序算法。
+- sorting-lab/custom-runner.js：自定义算法 Worker 运行器。
+
+二、替换方法
+1. 先复制备份当前仓库中的 index.html、style.css。
+2. 使用本包的 index.html 和 style.css 替换仓库根目录同名文件。
+3. 将本包中的 sorting-lab 文件夹整体复制到仓库根目录。
+4. 保留原有 CNAME、README.md、script.js 等文件，不要删除。
+5. 本地预览建议通过 Live Server 打开仓库根目录的 index.html；不要双击打开排序实验室页面，因为 ES Module 和 Worker 通常需要通过本地 HTTP 服务运行。
+
+三、解决 Live Server 打开成旧“推箱子”页面
+如果双击 HTML 文件正常，但点击 VS Code 的 Open with Live Server 后出现另一个旧网页，通常说明 Live Server 当前服务的根目录/工作区不是这份 Walk World 项目，而不是这个 HTML 文件把页面改成了推箱子。
+1. 在 VS Code 按 Ctrl+Shift+P，执行 Live Server: Stop Live Server；也可以点击底部状态栏的 Port: 5500 停止。
+2. 选择“文件 → 打开文件夹”，直接打开包含 CNAME、index.html、style.css、sorting-lab 的 walk-world 文件夹。
+3. 确认左侧资源管理器最上方是 walk-world，且首页 index.html 就在该目录第一层。
+4. 右键这个根目录下的 index.html，选择 Open with Live Server。
+5. 浏览器地址应指向本次 Live Server 的 walk-world 根目录下的 /index.html。若仍出现旧页面，检查 VS Code 工作区设置中是否自定义了 liveServer.settings.root；移除指向旧推箱子项目的路径，再停止并重新启动 Live Server。
+6. 可按 Ctrl+F5 强制刷新。若地址栏路径指向旧项目目录，则重新从 walk-world 根目录启动，不要只刷新旧页面。
+
+四、排序实验室功能
+- 数据规模：50～2000。
+- 数据分布：完全随机、基本有序、倒序、少量不同数值。
+- 显示布局：直线高度、圆形放射、螺旋排列、多层圆形螺旋。
+- 内置算法：冒泡、选择、插入、鸡尾酒、快速、归并、堆排序。
+- 播放控制：开始、暂停、继续、重新生成、重置、动画速度。
+- 颜色：每根数据条的颜色绑定到数据对象本身，数据交换或移动时颜色一起移动，排序完成后不再统一染成绿色。
+- 统计：比较次数、交换次数、写入次数、动画运行时间。
+
+五、自定义排序代码接口
+1. 在“算法来源”选择“自定义代码”，显示代码编辑器。
+2. 下拉框可载入三路快速排序、堆排序、插入排序示例，也可以直接编辑或粘贴自己的代码。
+3. 自定义代码必须是 function* customSort(a) { ... } 生成器函数，并通过 yield 报告每一步操作。
+4. a 是数据对象数组；通过 a[i].value 读取数字。每个元素还带有 color 和 id。交换时应交换整个对象，例如：
+   [a[i], a[j]] = [a[j], a[i]];
+   yield { type: "swap", indices: [i, j] };
+5. 支持的事件：
+   yield { type: "compare", indices: [i, j] };
+   yield { type: "swap", indices: [i, j] };
+   yield { type: "write", indices: [i] };
+6. 运行时点击“开始排序”。代码在浏览器 Worker 线程运行，不需要后端或数据库。Worker 不能直接操作页面 DOM，但自定义代码仍应只使用可信来源；请勿运行来源不明的代码。单次运行有超时和最多 500 万个可视化操作的限制。
+7. 自定义代码只在当前页面编辑框中，不会自动上传或保存到服务器。
+
+六、发布
+测试通过后，把根目录 index.html、style.css 和 sorting-lab 文件夹提交到 GitHub。GitHub Pages 更新后：
+- 首页：https://walkworld.bond/
+- 排序实验室：https://walkworld.bond/sorting-lab/
+
+不需要为本实验室另购服务器、域名或数据库。
