@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#070b16">
     <meta name="description" content="Walk World 算法排序实验室：生成随机数据，观察并编写不同排序算法。">
     <title>算法排序实验室 | Walk World</title>
-    <link rel="stylesheet" href="./style.css">
-    <script type="module" src="./app.js"></script>
+    <link rel="stylesheet" href="./style.css?v=20261216-2">
+    <script type="module" src="./app.js?v=20261216-2"></script>
 </head>
 <body>
     <header class="topbar">
@@ -28,8 +28,8 @@
             <div class="control-grid">
                 <label class="control-field">
                     <span>数据数量 <b id="countValue">400</b></span>
-                    <input id="countInput" type="range" min="50" max="2000" step="50" value="400">
-                    <small>范围：50 — 2000 个数据</small>
+                    <input id="countInput" type="range" min="3" max="2000" step="1" value="400">
+                    <small>范围：3 — 2000 个数据；猴子排序建议 3 — 5 个</small>
                 </label>
                 <label class="control-field">
                     <span>数据分布</span>
@@ -100,12 +100,13 @@
                         <option value="quick">三路快速排序（推荐示例）</option>
                         <option value="heap">堆排序（O(n log n)）</option>
                         <option value="insertion">插入排序（教学示例）</option>
+                        <option value="bogo">猴子排序 Bogo Sort（仅少量数据）</option>
                     </select>
                 </label>
                 <button class="button button-secondary" id="loadPresetButton" type="button">载入示例代码</button>
             </div>
             <label class="editor-label" for="customCodeInput">JavaScript 代码编辑区</label>
-            <textarea id="customCodeInput" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            <textarea id="customCodeInput" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript 自定义排序代码编辑器"></textarea>
             <div class="code-guide">
                 <strong>代码接口规则</strong>
                 <p>请编写 <code>function* customSort(a) { ... }</code> 生成器。<code>a</code> 是数据对象数组，使用 <code>a[i].value</code> 读取数值；交换时移动整个对象，颜色就会跟随原数据保留。每次关键操作用 <code>yield</code> 报告。</p>

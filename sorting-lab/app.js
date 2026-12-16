@@ -143,6 +143,31 @@ import { algorithms } from "./algorithms.js";
     a[j + 1] = current;
     yield { type: "write", indices: [j + 1] };
   }
+}`,
+        bogo: `function* customSort(a) {
+  // 猴子排序：反复随机打乱，直到数组恰好有序。仅建议 3—5 个数据。
+  function* isSorted() {
+    for (let i = 0; i < a.length - 1; i++) {
+      yield { type: "compare", indices: [i, i + 1] };
+      if (a[i].value > a[i + 1].value) return false;
+    }
+    return true;
+  }
+
+  const maxShuffles = 20000;
+  for (let attempt = 0; attempt < maxShuffles; attempt++) {
+    if (yield* isSorted()) return;
+
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      if (i !== j) {
+        [a[i], a[j]] = [a[j], a[i]];
+        yield { type: "swap", indices: [i, j] };
+      }
+    }
+  }
+
+  throw new Error("猴子排序达到 20000 次打乱上限。请减少数据数量后重试。");
 }`
     };
 
@@ -197,15 +222,15 @@ import { algorithms } from "./algorithms.js";
             shuffle(raw);
         }
 
-        // 颜色由数值决定，而不是随机决定：小数值是明亮的青色，大数值逐渐过渡为深蓝紫色。
+        // 颜色由数值决定：从紫红、红橙、黄绿、青蓝连续过渡到蓝色。
         // 颜色保存在数据对象上；排序时交换整个对象，颜色便会跟随对应数值移动。
         const minValue = Math.min(...raw);
         const maxValue = Math.max(...raw);
         const valueColor = (value) => {
             const ratio = (value - minValue) / Math.max(1, maxValue - minValue);
-            const hue = 190 + ratio * 65;       // 青蓝 -> 蓝紫
-            const lightness = 76 - ratio * 38; // 小值明亮，大值深沉
-            return `hsl(${hue.toFixed(1)}, 92%, ${lightness.toFixed(1)}%)`;
+            // 285° -> 225°（跨越 360°）：紫红 → 红 → 橙 → 黄 → 绿 → 青 → 蓝
+            const hue = (285 + ratio * 300) % 360;
+            return `hsl(${hue.toFixed(1)}, 100%, 56%)`;
         };
 
         return raw.map((value, index) => ({
